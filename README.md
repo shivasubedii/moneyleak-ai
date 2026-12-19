@@ -14,6 +14,9 @@ I'm building this as an independent project to apply what I've learned in comput
 
 ## Features
 
+- Quick-reply buttons for guided conversations, flexible ranking controls and a four-offer side-by-side shortlist with direct provider links.
+- Additional Ontario prepaid pricing checked against official Lucky Mobile and chatr pages on December 19, 2026.
+
 - **Total cost simulator:** compare 12- or 24-month costs, promotional expiry, regular prices and one-time switching fees; calculate effective monthly cost and copy the breakdown.
 - **Comparison export:** download matching offers, estimated annual differences and official links as CSV.
 - **Switching checklist:** verify coverage, contract terms, fees and promotional conditions before switching.
@@ -79,7 +82,7 @@ Open http://localhost:8000 in your browser. Alternatively, open `index.html` dir
 
 ## Data quality and limitations
 
-The current implementation is a portfolio prototype, not a comprehensive live pricing service. Its embedded snapshot is dated December 19, 2026, and includes 15 offer records across four providers. The home internet price records are limited to Ontario. The city input labels results but does not perform city-level geolocation or availability lookup.
+The current implementation is a portfolio prototype, not a comprehensive live pricing service. Its embedded snapshot is dated December 19, 2026, and includes 24 offer records across six providers. The home internet price records are limited to Ontario. The city input labels results but does not perform city-level geolocation or availability lookup.
 
 Provider links are included for independent verification. Prices, promotions, eligibility, taxes and availability may change. Address-level coverage, latency, uptime and actual throughput are not independently measured. After seven days, the application suppresses snapshot prices and directs users to providers.
 
@@ -99,6 +102,13 @@ Suggested manual regression checks:
 - Verify that no provider appears twice in ranked results.
 - Check that expired snapshots suppress prices and retain provider links.
 - Test keyboard navigation and narrow mobile layouts.
+
+## Pricing sources
+
+- [Lucky Mobile](https://www.luckymobile.ca/shop/plans/prepaid)
+- [chatr](https://www.chatrwireless.com/plans)
+
+These additional offers are scoped to Ontario and include automatic-payment data bonuses. The provider directory also links to Fido and Virgin Plus for current quotes. Pricing is a manually reviewed snapshot, not a live feed.
 
 ## Roadmap
 
