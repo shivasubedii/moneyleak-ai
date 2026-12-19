@@ -14,6 +14,10 @@ I'm building this as an independent project to apply what I've learned in comput
 
 ## Features
 
+- **Total cost simulator:** compare 12- or 24-month costs, promotional expiry, regular prices and one-time switching fees; calculate effective monthly cost and copy the breakdown.
+- **Comparison export:** download matching offers, estimated annual differences and official links as CSV.
+- **Switching checklist:** verify coverage, contract terms, fees and promotional conditions before switching.
+
 - **Ask MoneyLeak:** a conversational assistant that collects plan requirements, remembers answers during the session, fills the comparison form and explains the first matching offer.
 - Mobile and home internet comparison with all 13 Canadian provinces and territories selectable.
 - Interactive budget sliders, numeric inputs and minimum data or download-speed requirements.
@@ -84,6 +88,9 @@ The recommendation engine and conversational assistant are rule-based. The assis
 ## Validation checklist
 
 Suggested manual regression checks:
+
+- Check the cost simulator with a $85 current bill, $40 promotion for six months, $60 regular price and $50 fees: over 12 months, expected total is $650 and savings are $370.
+- Verify that CSV export contains one row per matching provider and that cost analysis buttons prefill the simulator.
 
 - Walk through the assistant from service selection to comparison, then reset it and try again.
 - Confirm that switching service type updates the minimum requirement and clears old results.
