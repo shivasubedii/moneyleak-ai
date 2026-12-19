@@ -1,6 +1,6 @@
 <!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Free Canadian household expense calculator. Explore realistic savings targets and create a private personal action plan."><title>MoneyLeak AI | Keep more of what you earn</title><style>
 :root{--ink:#15352c;--green:#146c50;--muted:#52675e;--line:#dce7df;--paper:#f5f8f4}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.6 system-ui,sans-serif;color:var(--ink);background:var(--paper)}nav,main,footer{max-width:1120px;margin:auto;padding:24px}nav{display:flex;justify-content:space-between;align-items:center;gap:12px}a{color:var(--green)}.brand{font-weight:850;font-size:23px;letter-spacing:-1px}.hero{background:#103c30;color:white;border-radius:28px;padding:clamp(28px,6vw,76px);display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:center}.hero h1{font-size:clamp(38px,6vw,72px);line-height:1.04;letter-spacing:-2px;margin:16px 0}.hero p{color:#cde7d8}.tag{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700}.preview{background:#205344;padding:28px;border:1px solid #427663;border-radius:22px}.big{font-size:clamp(30px,5vw,48px);font-weight:800;letter-spacing:-1px;line-height:1.2}.btn,button{display:inline-block;background:var(--green);color:white;border:0;border-radius:12px;padding:14px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}.hero .btn{background:#b5efae;color:#103c30}.secondary{background:white;color:var(--green);border:1px solid var(--line)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e4a53a;outline-offset:3px}.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,36px);margin:24px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.field{display:flex;flex-direction:column;gap:5px}label{font-weight:650}input,select{width:100%;min-width:0;padding:12px;border:1px solid #b9cfc2;border-radius:10px;font:inherit;background:white;color:var(--ink)}small,.muted{color:var(--muted)}h2{font-size:28px;letter-spacing:-.7px;margin-top:0}h3{margin:0 0 8px}.metric{background:#edf5ed;padding:18px;border-radius:14px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.bar{height:9px;background:#e2eee5;border-radius:8px;overflow:hidden}.bar span{display:block;background:#23835e;height:100%}.item{padding:15px 0;border-bottom:1px solid var(--line)}.line{display:flex;justify-content:space-between;gap:12px;align-items:center}.item p{margin:6px 0}.notice{background:#fff7e4;padding:14px;border-radius:10px;color:#664b18}.hero .muted{color:#cde7d8}footer{font-size:14px} [hidden]{display:none!important}@media(max-width:650px){.hero,.three{grid-template-columns:1fr}.hero{gap:18px}nav,main,footer{padding:14px}.grid{gap:10px}.metric{padding:12px}.metric .big{font-size:25px}}@media print{nav,.hero,#intro,#calculator,#resources,#tools,#compare,#subscriptions,footer,.actions,#targets{display:none!important}body,main,.panel{background:white;margin:0;padding:0;border:0}#report{display:block!important}.item{break-inside:avoid}}
-</style></head><body><nav><span class="brand">◈ MoneyLeak AI</span><a href="#privacy">Privacy first</a></nav><main><section class="hero"><div><span class="tag">Free · Built for Canada</span><h1>Lower your bills. Keep more of your money.</h1><p>Compare your actual offers, uncover recurring expenses and build a practical savings plan. Free for Canadians. No account or bank connection.</p><a class="btn" href="#calculator">Find my savings →</a></div><div class="preview"><span class="tag">Example household</span><div class="big">$1,800</div><p>Annual target at $150 monthly savings</p><div class="bar"><span style="width:65%;background:#b5efae"></span></div><small class="muted">Illustration, not a guaranteed result.</small></div></section><section id="intro" class="panel grid three"><div><h3>01 · Enter expenses</h3><p>See your monthly spending in one place.</p></div><div><h3>02 · Explore targets</h3><p>Adjust savings assumptions to your needs.</p></div><div><h3>03 · Take action</h3><p>Print or save your personalized plan.</p></div></section><section class="panel" id="tools"><span class="tag">Free money-saving tools</span><h2>Find savings you can actually act on</h2><div class="grid three"><a class="btn secondary" href="#compare">Compare two bills</a><a class="btn secondary" href="#subscriptions">Subscription audit</a><a class="btn secondary" href="#calculator">Household savings plan</a></div></section><section id="calculator" class="panel"><h2>Your household</h2><p class="muted">Enter monthly amounts in Canadian dollars. Leave unknown amounts blank; they count as zero.</p><form id="form"><div class="grid"><div class="field"><label for="city">City</label><input id="city" maxlength="100" placeholder="e.g. Guelph"></div><div class="field"><label for="people">Household size</label><select id="people"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div><div class="field"><label for="income">Monthly take-home income (optional)</label><input id="income" type="number" min="0" max="10000000" step=".01" placeholder="0"></div></div><h2 style="margin-top:28px">Monthly expenses</h2><div class="grid" id="fields"></div><div class="actions"><button type="submit">Generate free report →</button><button type="button" class="secondary" id="sample">Try sample data</button><button type="reset" class="secondary">Clear</button></div></form></section><section id="report" class="panel" hidden aria-live="polite"><span class="tag">Your personal action plan</span><h2 id="heading"></h2><div class="grid three" id="metrics"></div><p class="notice">These are adjustable savings targets, not verified overcharges, quotes or guaranteed savings. Essential expenses should not be reduced at the expense of safety or coverage.</p><div id="balance"></div><h2>Where to start</h2><div id="recommendations"></div><details id="targets"><summary>Customize savings targets</summary><div id="sliders"></div></details><div class="actions"><button id="print">Print / save PDF</button><button id="download" class="secondary">Download text report</button><button id="share" class="secondary">Share website</button></div><p id="status" role="status"></p></section><section class="panel" id="compare"><h2>Is switching providers worth it?</h2><p>Compare actual offers for internet, mobile, insurance or other recurring bills. Include taxes and mandatory fees in both monthly amounts.</p><form id="compareForm"><div class="grid"><div class="field"><label for="oldBill">Current monthly cost ($)</label><input id="oldBill" type="number" min="0" max="1000000" step=".01" required></div><div class="field"><label for="newBill">New monthly cost ($)</label><input id="newBill" type="number" min="0" max="1000000" step=".01" required></div><div class="field"><label for="switchFee">One-time switching fees ($)</label><input id="switchFee" type="number" min="0" max="1000000" step=".01" value="0" required></div><div class="field"><label for="promoMonths">Months new price is guaranteed (1–12)</label><input id="promoMonths" type="number" min="1" max="12" step="1" value="12" required></div><div class="field"><label for="laterBill">Monthly price after guarantee ($)</label><input id="laterBill" type="number" min="0" max="1000000" step=".01" placeholder="Required for shorter promotions"></div></div><div class="actions"><button>Compare offers</button></div></form><div id="compareResult" aria-live="polite"></div><p class="muted">Compare equivalent coverage, speeds and service. Confirm cancellation terms before switching.</p></section><section class="panel" id="subscriptions"><h2>Subscription cleanup</h2><p>Enter subscriptions you have decided you no longer need. See what cancellation could save over a year.</p><form id="subForm"><div id="subRows"></div><div class="actions"><button type="button" class="secondary" id="addSub">Add subscription</button><button>Calculate savings</button></div></form><div id="subResult" aria-live="polite"></div><p class="muted">Assumes cancellation is permitted immediately without fees. Check annual commitments and renewal dates.</p></section><section class="panel"><h2>Take the next step</h2><div class="grid"><div><h3>Negotiate your bills</h3><p>Use this script when contacting your provider.</p><blockquote id="negotiation">I'm reviewing my monthly expenses and comparing equivalent offers. Could you check whether I qualify for a lower ongoing price, including all fees? Please confirm the contract length, promotional expiry and cancellation terms in writing.</blockquote><button class="secondary" id="copyScript">Copy negotiation script</button><p id="copyStatus" role="status"></p></div><div><h3>Check official resources</h3><p><a href="https://www.canada.ca/en/services/benefits.html">Government benefits and assistance</a></p><p><a href="https://www.oeb.ca/consumer-information-and-protection/bill-calculator">Ontario electricity rate comparison</a></p><p><a href="https://www.canada.ca/en/financial-consumer-agency/services/banking/bank-accounts.html">Canadian bank account guidance</a></p></div></div></section><section id="resources" class="panel"><h2>Verify before switching</h2><p>Compare actual offers, fees and contract terms. Ontario residents can use the <a href="https://www.oeb.ca/consumer-information-and-protection/bill-calculator">Ontario Energy Board bill calculator</a>. Explore the <a href="https://www.canada.ca/en/services/benefits.html">Government of Canada benefits directory</a> for possible assistance.</p></section><section id="privacy" class="panel"><h2>Privacy by design</h2><p>Your entries are processed in this browser. This version does not upload or store your expense data, use analytics, or connect to bank accounts. Hosting providers may retain standard access logs. Reports you download remain on your device. The share button shares only the website address.</p><p>MoneyLeak AI currently uses a transparent rules-based calculator, not a live AI model or local pricing database. It is an educational tool, not professional financial advice.</p></section></main><footer>© MoneyLeak AI · Free household savings planner · Canada</footer><script>
+</style></head><body><nav><span class="brand">◈ MoneyLeak AI</span><a href="#privacy">Privacy first</a></nav><main><section class="hero"><div><span class="tag">Free · Built for Canada</span><h1>Lower your bills. Keep more of your money.</h1><p>Compare your actual offers, uncover recurring expenses and build a practical savings plan. Free for Canadians. No account or bank connection.</p><a class="btn" href="#calculator">Find my savings →</a></div><div class="preview"><span class="tag">Example household</span><div class="big">$1,800</div><p>Annual target at $150 monthly savings</p><div class="bar"><span style="width:65%;background:#b5efae"></span></div><small class="muted">Illustration, not a guaranteed result.</small></div></section><section id="intro" class="panel grid three"><div><h3>01 · Enter expenses</h3><p>See your monthly spending in one place.</p></div><div><h3>02 · Explore targets</h3><p>Adjust savings assumptions to your needs.</p></div><div><h3>03 · Take action</h3><p>Print or save your personalized plan.</p></div></section><section class="panel" id="tools"><span class="tag">Free money-saving tools</span><h2>Find savings you can actually act on</h2><div class="grid three"><a class="btn secondary" href="#realprices">Find real provider offers</a><a class="btn secondary" href="#subscriptions">Subscription audit</a><a class="btn secondary" href="#calculator">Household savings plan</a></div></section><section class="panel" id="realprices"><span class="tag">Official-source price finder · Ontario pilot</span><h2>Find a lower-priced provider</h2><p>Compare published base prices with your current equivalent monthly charge before tax. These are conditional leads, not personalized quotes. No affiliate links.</p><form id="realForm"><div class="grid"><div class="field"><label for="region">Province</label><select id="region"><option value="ON">Ontario</option><option value="other">Other province (not covered yet)</option></select></div><div class="field"><label for="kind">Service</label><select id="kind"><option value="mobile">Mobile — one BYOD line</option><option value="internet">Home internet</option><option value="bank">Bank monthly account fee</option></select></div><div class="field"><label for="currentPrice">Current comparable monthly base price ($)</label><input id="currentPrice" type="number" min="0" max="100000" step=".01" required></div><div class="field"><label for="need">Minimum data GB (mobile) or download Mbps (internet); 0 for banking</label><input id="need" type="number" min="0" max="100000" value="0" required></div><div class="field"><label for="uploadNeed">Minimum upload Mbps (internet only)</label><input id="uploadNeed" type="number" min="0" value="0" required></div><div class="field"><label for="knownFees">Confirmed total switching fees ($); leave blank if unknown</label><input id="knownFees" type="number" min="0" step=".01"></div></div><div class="actions"><button>Find matching offers</button></div></form><div id="realResults" aria-live="polite"></div><p class="muted">Mobile comparisons exclude device financing and roaming extras. Bank comparisons cover monthly account fees only. Confirm features, coverage, availability and fees with providers.</p></section><section class="panel" id="energy"><h2>Ontario electricity rate comparison</h2><p>For eligible residential regulated-price-plan customers only. Enter usage for the billing month and actual percentage of consumption in each rate period. Compare commodity charges only.</p><form id="energyForm"><div class="grid"><div class="field"><label for="kwh">Monthly kWh</label><input id="kwh" type="number" min="0" max="100000" required></div><div class="field"><label for="season">Billing season</label><select id="season"><option value="winter">Winter (Nov–Apr)</option><option value="summer">Summer (May–Oct)</option></select></div></div><p><a href="https://www.oeb.ca/rates-and-your-bill/electricity-rates">Official rate periods and prices</a> — use actual consumption shares, not hours of the day.</p><div id="energyShares"></div><button>Compare electricity charges</button></form><div id="energyResults" aria-live="polite"></div></section><section id="calculator" class="panel"><h2>Your household</h2><p class="muted">Enter monthly amounts in Canadian dollars. Leave unknown amounts blank; they count as zero.</p><form id="form"><div class="grid"><div class="field"><label for="city">City</label><input id="city" maxlength="100" placeholder="e.g. Guelph"></div><div class="field"><label for="people">Household size</label><select id="people"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div><div class="field"><label for="income">Monthly take-home income (optional)</label><input id="income" type="number" min="0" max="10000000" step=".01" placeholder="0"></div></div><h2 style="margin-top:28px">Monthly expenses</h2><div class="grid" id="fields"></div><div class="actions"><button type="submit">Generate free report →</button><button type="button" class="secondary" id="sample">Try sample data</button><button type="reset" class="secondary">Clear</button></div></form></section><section id="report" class="panel" hidden aria-live="polite"><span class="tag">Your personal action plan</span><h2 id="heading"></h2><div class="grid three" id="metrics"></div><p class="notice">These are adjustable savings targets, not verified overcharges, quotes or guaranteed savings. Essential expenses should not be reduced at the expense of safety or coverage.</p><div id="balance"></div><h2>Where to start</h2><div id="recommendations"></div><details id="targets"><summary>Customize savings targets</summary><div id="sliders"></div></details><div class="actions"><button id="print">Print / save PDF</button><button id="download" class="secondary">Download text report</button><button id="share" class="secondary">Share website</button></div><p id="status" role="status"></p></section><section class="panel" id="compare"><h2>Is switching providers worth it?</h2><p>Compare actual offers for internet, mobile, insurance or other recurring bills. Include taxes and mandatory fees in both monthly amounts.</p><form id="compareForm"><div class="grid"><div class="field"><label for="oldBill">Current monthly cost ($)</label><input id="oldBill" type="number" min="0" max="1000000" step=".01" required></div><div class="field"><label for="newBill">New monthly cost ($)</label><input id="newBill" type="number" min="0" max="1000000" step=".01" required></div><div class="field"><label for="switchFee">One-time switching fees ($)</label><input id="switchFee" type="number" min="0" max="1000000" step=".01" value="0" required></div><div class="field"><label for="promoMonths">Months new price is guaranteed (1–12)</label><input id="promoMonths" type="number" min="1" max="12" step="1" value="12" required></div><div class="field"><label for="laterBill">Monthly price after guarantee ($)</label><input id="laterBill" type="number" min="0" max="1000000" step=".01" placeholder="Required for shorter promotions"></div></div><div class="actions"><button>Compare offers</button></div></form><div id="compareResult" aria-live="polite"></div><p class="muted">Compare equivalent coverage, speeds and service. Confirm cancellation terms before switching.</p></section><section class="panel" id="subscriptions"><h2>Subscription cleanup</h2><p>Enter subscriptions you have decided you no longer need. See what cancellation could save over a year.</p><form id="subForm"><div id="subRows"></div><div class="actions"><button type="button" class="secondary" id="addSub">Add subscription</button><button>Calculate savings</button></div></form><div id="subResult" aria-live="polite"></div><p class="muted">Assumes cancellation is permitted immediately without fees. Check annual commitments and renewal dates.</p></section><section class="panel"><h2>Take the next step</h2><div class="grid"><div><h3>Negotiate your bills</h3><p>Use this script when contacting your provider.</p><blockquote id="negotiation">I'm reviewing my monthly expenses and comparing equivalent offers. Could you check whether I qualify for a lower ongoing price, including all fees? Please confirm the contract length, promotional expiry and cancellation terms in writing.</blockquote><button class="secondary" id="copyScript">Copy negotiation script</button><p id="copyStatus" role="status"></p></div><div><h3>Check official resources</h3><p><a href="https://www.canada.ca/en/services/benefits.html">Government benefits and assistance</a></p><p><a href="https://www.oeb.ca/consumer-information-and-protection/bill-calculator">Ontario electricity rate comparison</a></p><p><a href="https://www.canada.ca/en/financial-consumer-agency/services/banking/bank-accounts.html">Canadian bank account guidance</a></p></div></div></section><section id="resources" class="panel"><h2>Verify before switching</h2><p>Compare actual offers, fees and contract terms. Ontario residents can use the <a href="https://www.oeb.ca/consumer-information-and-protection/bill-calculator">Ontario Energy Board bill calculator</a>. Explore the <a href="https://www.canada.ca/en/services/benefits.html">Government of Canada benefits directory</a> for possible assistance.</p></section><section id="privacy" class="panel"><h2>Privacy by design</h2><p>Your entries are processed in this browser. This version does not upload or store your expense data, use analytics, or connect to bank accounts. Hosting providers may retain standard access logs. Reports you download remain on your device. The share button shares only the website address.</p><p>MoneyLeak AI currently uses a transparent rules-based calculator, not a live AI model; provider prices are a dated, manually researched snapshot. It is an educational tool, not professional financial advice.</p></section></main><footer>© MoneyLeak AI · Free household savings planner · Canada</footer><script>
 const categories=[['Housing',0,1800,'Review renewal terms and compare total moving costs before considering a move.'],['Electricity',10,180,'Compare utility rate plans using actual consumption; reduce unnecessary usage.'],['Water',5,60,'Check for leaks and review consumption history.'],['Internet',15,100,'Compare equivalent speeds, fees and contract terms.'],['Mobile phones',15,120,'Review actual data usage and compare coverage and plans.'],['Car insurance',5,200,'Request equivalent quotes; preserve necessary coverage.'],['Groceries',8,600,'Plan meals, compare unit prices and reduce food waste.'],['Subscriptions',25,80,'Cancel unused subscriptions and check renewal dates.'],['Banking fees',50,16,'Compare no-fee accounts and minimum balance requirements.'],['Dining and takeout',20,200,'Replace selected takeout meals with home cooking.'],['Transport and fuel',5,180,'Combine trips and compare feasible transportation options.'],['Other expenses',0,150,'Review individual transactions for avoidable recurring costs.']];
 const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'}).format(n),num=x=>Math.max(0,Number(x)||0);let rates=categories.map(c=>c[1]),reportText='';
 categories.forEach((c,i)=>{const d=document.createElement('div');d.className='field';d.innerHTML='<label for="e'+i+'">'+c[0]+' ($)</label><input id="e'+i+'" type="number" min="0" max="10000000" step=".01" placeholder="0">';$('fields').append(d);const s=document.createElement('div');s.className='item';s.innerHTML='<label for="r'+i+'">'+c[0]+' <output id="o'+i+'">'+c[1]+'%</output></label><input id="r'+i+'" type="range" min="0" max="100" value="'+c[1]+'">';$('sliders').append(s);$('r'+i).addEventListener('input',e=>{rates[i]=num(e.target.value);$('o'+i).textContent=rates[i]+'%';render()})});
@@ -9,4 +9,206 @@ $('form').addEventListener('submit',e=>{e.preventDefault();render();$('report').
 function compareOffers(oldCost,newCost,fees,months,later){return oldCost*12-(newCost*months+later*(12-months)+fees)}
 $('compareForm').addEventListener('submit',e=>{e.preventDefault();const months=num($('promoMonths').value);if(months<12&&$('laterBill').value===''){$('compareResult').textContent='Enter the price after the promotion to calculate a full-year comparison.';return}const old=num($('oldBill').value),next=num($('newBill').value),fee=num($('switchFee').value),later=months===12?next:num($('laterBill').value),saving=compareOffers(old,next,fee,months,later);$('compareResult').textContent=(saving>=0?'Estimated first-year savings: ':'Estimated first-year extra cost: ')+money(Math.abs(saving))+' (based on your entered offers).';});
 function addSubscription(){const d=document.createElement('div');d.className='grid item';const name=document.createElement('input');name.placeholder='Subscription name';name.setAttribute('aria-label','Subscription name');const amount=document.createElement('input');amount.type='number';amount.min='0';amount.max='1000000';amount.step='.01';amount.placeholder='Monthly cost ($)';amount.setAttribute('aria-label','Monthly subscription cost');amount.className='subAmount';const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent='Remove';b.onclick=()=>{d.remove();$('subResult').textContent=''};d.append(name,amount,b);$('subRows').append(d)}addSubscription();addSubscription();$('addSub').onclick=addSubscription;$('subForm').addEventListener('submit',e=>{e.preventDefault();const total=[...document.querySelectorAll('.subAmount')].reduce((a,x)=>a+num(x.value),0);$('subResult').textContent='Potential savings: '+money(total)+' per month · '+money(total*12)+' per year.'});$('copyScript').onclick=async()=>{try{await navigator.clipboard.writeText($('negotiation').textContent);$('copyStatus').textContent='Copied.'}catch(e){$('copyStatus').textContent='Select the script text to copy it.'}};
+const MONEY_DATA={
+  "verified": "2026-12-19",
+  "offers": [
+    {
+      "category": "mobile",
+      "provider": "Public Mobile",
+      "name": "50 GB 5G",
+      "price": 35,
+      "capacity": 50,
+      "source": "https://www.publicmobile.ca/en/plans?network=5G",
+      "eligibility": "Bring your own compatible phone; confirm coverage and Ontario checkout price.",
+      "fees": "Activation/SIM and other fees not verified; taxes extra.",
+      "verified": "2026-12-19",
+      "region": "ON",
+      "currency": "CAD"
+    },
+    {
+      "category": "mobile",
+      "provider": "Public Mobile",
+      "name": "70 GB 5G",
+      "price": 40,
+      "capacity": 70,
+      "source": "https://www.publicmobile.ca/en/plans?network=5G",
+      "eligibility": "Bring your own compatible phone; confirm coverage and Ontario checkout price.",
+      "fees": "Activation/SIM and other fees not verified; taxes extra.",
+      "verified": "2026-12-19",
+      "region": "ON",
+      "currency": "CAD"
+    },
+    {
+      "category": "mobile",
+      "provider": "Public Mobile",
+      "name": "125 GB 5G",
+      "price": 45,
+      "capacity": 125,
+      "source": "https://www.publicmobile.ca/en/plans?network=5G",
+      "eligibility": "Bring your own compatible phone; confirm coverage and Ontario checkout price.",
+      "fees": "Activation/SIM and other fees not verified; taxes extra.",
+      "verified": "2026-12-19",
+      "region": "ON",
+      "currency": "CAD"
+    },
+    {
+      "category": "mobile",
+      "provider": "Public Mobile",
+      "name": "175 GB 5G",
+      "price": 50,
+      "capacity": 175,
+      "source": "https://www.publicmobile.ca/en/plans?network=5G",
+      "eligibility": "Bring your own compatible phone; confirm coverage and Ontario checkout price.",
+      "fees": "Activation/SIM and other fees not verified; taxes extra.",
+      "verified": "2026-12-19",
+      "region": "ON",
+      "currency": "CAD"
+    },
+    {
+      "category": "mobile",
+      "provider": "Freedom Mobile",
+      "name": "10 GB",
+      "price": 35,
+      "capacity": 10,
+      "source": "https://www.freedommobile.ca/en-CA/special-offers",
+      "eligibility": "BYOD; Digital Discount eligibility and coverage required.",
+      "fees": "Activation/SIM and other fees not verified; taxes extra.",
+      "verified": "2026-12-19",
+      "region": "ON",
+      "currency": "CAD"
+    },
+    {
+      "category": "mobile",
+      "provider": "Freedom Mobile",
+      "name": "70 GB",
+      "price": 40,
+      "capacity": 70,
+      "source": "https://www.freedommobile.ca/en-CA/special-offers",
+      "eligibility": "BYOD; Digital Discount eligibility and coverage required.",
+      "fees": "Activation/SIM and other fees not verified; taxes extra.",
+      "verified": "2026-12-19",
+      "region": "ON",
+      "currency": "CAD"
+    },
+    {
+      "category": "mobile",
+      "provider": "Freedom Mobile",
+      "name": "125 GB",
+      "price": 45,
+      "capacity": 125,
+      "source": "https://www.freedommobile.ca/en-CA/special-offers",
+      "eligibility": "BYOD; Digital Discount eligibility and coverage required.",
+      "fees": "Activation/SIM and other fees not verified; taxes extra.",
+      "verified": "2026-12-19",
+      "region": "ON",
+      "currency": "CAD"
+    },
+    {
+      "category": "internet",
+      "provider": "oxio",
+      "name": "100 Mbps down / 10 Mbps up",
+      "price": 40,
+      "capacity": 100,
+      "source": "https://oxio.ca/en/bts-on",
+      "eligibility": "Address-specific availability and final price; confirm before switching.",
+      "fees": "Equipment and setup included per provider; taxes extra; old provider cancellation fees excluded.",
+      "verified": "2026-12-19",
+      "region": "ON",
+      "currency": "CAD",
+      "upload": 10,
+      "feeSource": "https://aide.oxio.ca/en/article/does-oxio-have-activation-shipping-or-equipment-fees-1j1az4t/"
+    },
+    {
+      "category": "internet",
+      "provider": "oxio",
+      "name": "500 Mbps down / 30 Mbps up",
+      "price": 45,
+      "capacity": 500,
+      "source": "https://oxio.ca/en/bts-on",
+      "eligibility": "Address-specific availability and final price; confirm before switching.",
+      "fees": "Equipment and setup included per provider; taxes extra; old provider cancellation fees excluded.",
+      "verified": "2026-12-19",
+      "region": "ON",
+      "currency": "CAD",
+      "upload": 30,
+      "feeSource": "https://aide.oxio.ca/en/article/does-oxio-have-activation-shipping-or-equipment-fees-1j1az4t/"
+    },
+    {
+      "category": "internet",
+      "provider": "oxio",
+      "name": "1000 Mbps down / 30 Mbps up",
+      "price": 55,
+      "capacity": 1000,
+      "source": "https://oxio.ca/en/bts-on",
+      "eligibility": "Address-specific availability and final price; confirm before switching.",
+      "fees": "Equipment and setup included per provider; taxes extra; old provider cancellation fees excluded.",
+      "verified": "2026-12-19",
+      "region": "ON",
+      "currency": "CAD",
+      "upload": 30,
+      "feeSource": "https://aide.oxio.ca/en/article/does-oxio-have-activation-shipping-or-equipment-fees-1j1az4t/"
+    },
+    {
+      "category": "bank",
+      "provider": "Simplii Financial",
+      "name": "No Fee Chequing",
+      "price": 0,
+      "capacity": 0,
+      "source": "https://www.simplii.com/en/bank-accounts/no-fee-chequing.html",
+      "eligibility": "Confirm account opening eligibility and digital banking suitability.",
+      "fees": "Other service fees may apply; overdraft fees and interest excluded.",
+      "verified": "2026-12-19",
+      "region": "ON",
+      "currency": "CAD"
+    },
+    {
+      "category": "bank",
+      "provider": "Tangerine",
+      "name": "No-fee daily Chequing",
+      "price": 0,
+      "capacity": 0,
+      "source": "https://www.tangerine.ca/en/personal/spend/chequing-account-benefits",
+      "eligibility": "Confirm account opening eligibility and digital banking suitability.",
+      "fees": "Other ATM, draft and overdraft fees may apply.",
+      "verified": "2026-12-19",
+      "region": "ON",
+      "currency": "CAD"
+    }
+  ],
+  "electricity": {
+    "region": "ON",
+    "effective": "2026-11-01",
+    "verified": "2026-12-19",
+    "source": "https://www.oeb.ca/rates-and-your-bill/electricity-rates",
+    "tier": [
+      0.112,
+      0.132
+    ],
+    "threshold": {
+      "winter": 1000,
+      "summer": 600
+    },
+    "tou": [
+      0.091,
+      0.146,
+      0.189
+    ],
+    "ulo": [
+      0.037,
+      0.091,
+      0.146,
+      0.377
+    ]
+  }
+};
+function comparePrice(current,price,fees){return Math.round((12*(current-price)-fees)*100)/100}
+function tierCost(kwh,season){const t=MONEY_DATA.electricity.threshold[season];return Math.min(kwh,t)*.112+Math.max(0,kwh-t)*.132}
+function weightedCost(kwh,shares,rates){if(shares.length!==rates.length||shares.some(x=>!Number.isFinite(x)||x<0)||Math.abs(shares.reduce((a,b)=>a+b,0)-100)>0.00001)throw Error("Usage shares must total 100%");return kwh*shares.reduce((a,b,i)=>a+b*rates[i]/100,0)}
+function matchOffers(category,region,minimum,upload){return MONEY_DATA.offers.filter(o=>o.category===category&&o.region===region&&o.capacity>=minimum&&(category!=="internet"||o.upload>=upload)).sort((a,b)=>a.price-b.price)}
+function runTests(){const checks=[comparePrice(100,40,60)===660,comparePrice(20,30,0)===-120,comparePrice(16,0,0)===192,Math.abs(tierCost(800,"winter")-89.6)<1e-8,Math.abs(tierCost(800,"summer")-93.6)<1e-8,Math.abs(weightedCost(100,[100,0,0],MONEY_DATA.electricity.tou)-9.1)<1e-8,matchOffers("mobile","ON",70,0).length===5,matchOffers("internet","ON",100,30).length===2,matchOffers("mobile","BC",0,0).length===0];let rejected=false;try{weightedCost(100,[50,0,0],MONEY_DATA.electricity.tou)}catch(e){rejected=true}checks.push(rejected);if(checks.some(x=>!x))throw Error("Calculation test failed");return checks.length}
+
+const groups=[["TOU",["Off-peak","Mid-peak","On-peak"]],["ULO",["Overnight","Weekend off-peak","Mid-peak","On-peak"]]];
+groups.forEach(([g,labels])=>{const d=document.createElement("fieldset");const l=document.createElement("legend");l.textContent=g+" usage shares (%) — optional, all must total 100";d.append(l);labels.forEach((label,i)=>{const f=document.createElement("label");f.className="field";f.textContent=label;const input=document.createElement("input");input.type="number";input.min=0;input.max=100;input.step=".01";input.id=g+i;f.append(input);d.append(f)});$("energyShares").append(d)});
+$("realForm").addEventListener("submit",e=>{e.preventDefault();const out=$("realResults");out.replaceChildren();const category=$("kind").value;const age=(Date.now()-Date.parse(MONEY_DATA.verified))/86400000;if(age>30){out.textContent="Price snapshot older than 30 days. Check official provider pages before comparing.";return}const offers=matchOffers(category,$("region").value,category==="bank"?0:num($("need").value),num($("uploadNeed").value));if(!offers.length){out.textContent="No matching verified offers in this limited database.";return}offers.forEach(o=>{const d=document.createElement("div");d.className="item";const title=document.createElement("h3");title.textContent=o.provider+" — "+o.name+" · "+money(o.price)+"/mo";const p=document.createElement("p");const fees=$("knownFees").value;const s=comparePrice(num($("currentPrice").value),o.price,fees===""?0:num(fees));p.textContent=(fees===""?"Annual base-price difference before switching fees: ":"Estimated annual difference after entered fees: ")+money(s)+" (positive means lower cost). Assumes unchanged monthly prices for 12 months.";const terms=document.createElement("p");terms.textContent=o.eligibility+" "+o.fees+" Checked "+o.verified;const a=document.createElement("a");a.href=o.source;a.textContent="Verify official offer";d.append(title,p,terms,a);out.append(d)})});
+$("energyForm").addEventListener("submit",e=>{e.preventDefault();const out=$("energyResults");out.replaceChildren();const k=num($("kwh").value);const rows=[["Tiered",tierCost(k,$("season").value)]];const notes=[];groups.forEach(([g,labels])=>{const vals=labels.map((_,i)=>$(g+i).value);if(vals.every(v=>v===""))return;if(vals.some(v=>v==="")){notes.push(g+": enter all shares.");return}try{rows.push([g,weightedCost(k,vals.map(Number),MONEY_DATA.electricity[g.toLowerCase()])])}catch(e){notes.push(g+": "+e.message)}});rows.sort((a,b)=>a[1]-b[1]);out.textContent=rows.map(([n,v])=>n+": "+money(v)).join(" · ")+". "+notes.join(" ")+" Commodity only; delivery, tax, rebates and other charges excluded. Rates effective 2026-11-01; verify current rates before switching."});
 </script></body></html>
