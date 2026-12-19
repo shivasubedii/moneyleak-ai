@@ -4,14 +4,17 @@
 
 [Explore the web app](https://shivasubedii.github.io/moneyleak-ai/) · [Report an issue](https://github.com/shivasubedii/moneyleak-ai/issues)
 
-## Overview
+## Why I built MoneyLeak
 
-MoneyLeak AI is an independent, browser-based comparison tool designed to help Canadians make more informed telecommunications purchasing decisions. It turns monthly bills, target budgets and service requirements into a shortlist of published offers and estimated annual cost differences.
+I wanted to build something that could help people with an everyday problem: paying more than they need to for their phone or internet.
 
-The project demonstrates practical front-end engineering, structured data modelling, deterministic recommendation logic and privacy-conscious product design.
+Comparing plans in Canada can be frustrating. Prices, promotions and coverage vary, and it takes time to go through different provider websites. My goal with MoneyLeak is to make that process simpler. Enter what you pay, where you live and what matters to you, and the tool helps narrow down the options.
+
+I'm building this as an independent project to apply what I've learned in computer systems technology to a real consumer problem. I want to keep improving the data, recommendation logic and user experience as the project grows.
 
 ## Features
 
+- **Ask MoneyLeak:** a conversational assistant that collects plan requirements, remembers answers during the session, fills the comparison form and explains the first matching offer.
 - Mobile and home internet comparison with all 13 Canadian provinces and territories selectable.
 - Interactive budget sliders, numeric inputs and minimum data or download-speed requirements.
 - Three comparison strategies: lowest cost, mid-range affordability and maximum advertised service allowance.
@@ -72,16 +75,17 @@ Open http://localhost:8000 in your browser. Alternatively, open `index.html` dir
 
 ## Data quality and limitations
 
-The current implementation is a portfolio prototype, not a comprehensive live pricing service. Its embedded snapshot is dated December 19, 2026, and includes 14 offer records across four providers. The home internet price records are limited to Ontario. The city input labels results but does not perform city-level geolocation or availability lookup.
+The current implementation is a portfolio prototype, not a comprehensive live pricing service. Its embedded snapshot is dated December 19, 2026, and includes 15 offer records across four providers. The home internet price records are limited to Ontario. The city input labels results but does not perform city-level geolocation or availability lookup.
 
 Provider links are included for independent verification. Prices, promotions, eligibility, taxes and availability may change. Address-level coverage, latency, uptime and actual throughput are not independently measured. After seven days, the application suppresses snapshot prices and directs users to providers.
 
-Despite the project name, the current recommendation engine is rule-based rather than a trained AI model.
+The recommendation engine and conversational assistant are rule-based. The assistant recognizes supported phrases and asks follow-up questions; it is not a generative AI model. No external AI service or API key is used.
 
 ## Validation checklist
 
 Suggested manual regression checks:
 
+- Walk through the assistant from service selection to comparison, then reset it and try again.
 - Confirm that switching service type updates the minimum requirement and clears old results.
 - Verify that sliders and numeric inputs remain synchronized.
 - Check that offers respect budget, minimum allowance and applicable province.
@@ -91,6 +95,7 @@ Suggested manual regression checks:
 
 ## Roadmap
 
+- Explore a securely hosted language-model integration for more flexible conversations.
 - Expand provincial and regional pricing coverage.
 - Separate offer data and recommendation logic into maintainable modules.
 - Introduce automated tests and continuous integration.
